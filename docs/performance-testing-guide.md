@@ -2,6 +2,8 @@
 
 This guide is for readers new to performance testing. It explains the idea, the common test types, what k6 does, and what the work looks like in real projects. No prior knowledge is assumed.
 
+Versi bahasa Indonesia: [docs/performance-testing-guide.id.md](performance-testing-guide.id.md).
+
 ## What is performance testing?
 
 A functional test asks one question: does the feature work? A performance test asks a different one: does the feature keep working well when many people use it at the same time?
@@ -67,6 +69,20 @@ Start from the traffic the app is expected to handle at peak, then verify the as
 
 **Do small apps need performance testing?**
 If slow responses or errors cost users time or money, it is worth at least a smoke and a load test on the main flow.
+
+## Further reading
+
+Official sources and references you can open:
+
+- Grafana k6 official documentation: https://grafana.com/docs/k6/latest/
+- Test types in the k6 docs: https://grafana.com/docs/k6/latest/testing-guides/test-types/
+- Thresholds, how a test passes or fails by itself: https://grafana.com/docs/k6/latest/using-k6/thresholds/
+- Scenarios, how VUs and time are arranged: https://grafana.com/docs/k6/latest/using-k6/scenarios/
+- Metrics reported by k6: https://grafana.com/docs/k6/latest/using-k6/metrics/
+- Official k6 script examples: https://grafana.com/docs/k6/latest/examples/
+- k6 repository on GitHub: https://github.com/grafana/k6
+- QuickPizza, the demo app this repository tests: https://github.com/grafana/quickpizza
+- Nicole van der Hoeven, who joined k6.io in 2020 as a Developer Advocate focused on performance testing and is now at Grafana Labs. Work history: https://nicolevanderhoeven.com/work/ and YouTube channel: https://www.youtube.com/@nicolevdh
 
 ## Next step
 

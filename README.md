@@ -4,7 +4,7 @@ Performance test portfolio for the public QuickPizza demo at `https://quickpizza
 
 This repository is one of my QA automation portfolio pieces: scenario design, negative cases, thresholds, and continuous integration.
 
-New to performance testing? Start with [docs/performance-testing-guide.md](docs/performance-testing-guide.md): what performance testing is, the main test types, what k6 does, and common real-world cases.
+New to performance testing? Start with [docs/performance-testing-guide.md](docs/performance-testing-guide.md) (English) or [docs/performance-testing-guide.id.md](docs/performance-testing-guide.id.md) (Bahasa Indonesia): what performance testing is, the main test types, what k6 does, and common real-world cases.
 
 ## What is covered
 
