@@ -45,7 +45,7 @@ Two notes on how the smoke test behaves:
 - The 401 and 400 responses from the negative cases are registered through `http.expectedStatuses(200, 201, 400, 401)`, so they do not count as failed requests. Without that, expected rejections would look like failures.
 - If TC-SMOKE-04 fails and no pizza id exists, the rating step marks a check as failed instead of skipping silently, so a broken flow cannot pass as green.
 
-### Test cases in the load tests
+### Test cases in the load, stress, spike, and soak tests
 
 | ID | Scenario | Steps | Expected result | Type |
 | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Two notes on how the smoke test behaves:
 | TC-SPIKE-01 | Public quotes under spike | 2 VUs for 10s, jump to 15 VUs in 5s, hold 10s, drop to 2 VUs in 5s, stay 10s, down to 0 in 5s | Every request returns 200; failed requests below 10%, p95 below 3000 ms, checks above 90% | Spike |
 | TC-SOAK-01 | Public quotes under steady long load | 5 VUs send `GET /api/quotes` then sleep 1s for the whole duration, default 5 minutes | Every request returns 200; failed requests below 1%, p95 below 1500 ms, checks above 99% | Soak |
 
-Thresholds in `tests/load-quotes.js`:
+Thresholds in `tests/load-quotes.js` (the other scenarios list their thresholds in the expected result column):
 
 | Metric | Threshold | Meaning |
 | --- | --- | --- |
@@ -102,9 +102,11 @@ k6 run -e BASE_URL=http://localhost:3333 tests/smoke.js
 
 The demo account credentials default to `default` / `default`, the values published in Grafana's QuickPizza examples. Override them with `DEMO_USERNAME` and `DEMO_PASSWORD` when needed.
 
+Stress, spike, and soak send higher or longer load than the default tests. Run them on purpose, not as part of a quick check.
+
 ## First run results
 
-Run on 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta:
+Run on 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta. These numbers came from the first version of the repo, before the extra negative cases and scenarios were added. For current numbers, open a CI job summary.
 
 | Scenario | Result |
 | --- | --- |
@@ -119,6 +121,7 @@ The GitHub Actions workflow runs `tests/smoke.js`, `tests/load-quotes.js`, and `
 
 - Grafana k6 v2.4.0
 - GitHub Actions for CI
+- Node.js for `scripts/summary-to-markdown.js`
 
 ## About me
 
