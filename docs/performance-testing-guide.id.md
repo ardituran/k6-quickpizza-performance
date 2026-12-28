@@ -190,6 +190,10 @@ Kalau respons lambat atau error merugikan waktu atau uang pengguna, minimal smok
 - Tulis threshold sebelum uji jalan, bukan sesudah. Memilih batas setelah melihat angka bukan uji.
 - Catat target dan angkanya di laporan supaya orang lain bisa mengulang.
 
+## Langkah berikutnya
+
+Pasang k6 dulu kalau belum: [docs/install-k6.id.md](install-k6.id.md). Lalu baca berkas skenario di `tests/`, jalankan secara lokal seperti di [README](../README.md), dan ubah threshold-nya untuk melihat bagaimana aturan yang gagal terlihat.
+
 ## Referensi
 
 1. Dokumentasi resmi k6 Grafana: https://grafana.com/docs/k6/latest/

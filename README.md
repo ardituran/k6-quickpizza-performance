@@ -32,6 +32,25 @@ Thresholds in `tests/load-quotes.js`:
 - `http_req_duration` p95 below 1500 ms.
 - `checks` above 99%.
 
+## Install k6
+
+```bash
+# Debian or Ubuntu (apt repository, see docs for full steps)
+curl -fsSL https://dl.k6.io/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/k6-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+sudo apt-get update && sudo apt-get install k6
+
+# macOS
+brew install k6
+
+# Windows
+winget install k6 --source winget
+```
+
+Other options: `dnf` for Fedora or CentOS, Chocolatey or the MSI installer on Windows, Docker image `grafana/k6`, and the standalone binary from GitHub Releases.
+
+Full steps for every platform, upgrade, and troubleshooting: [docs/install-k6.md](docs/install-k6.md) (English) or [docs/install-k6.id.md](docs/install-k6.id.md) (Bahasa Indonesia). After install, check with `k6 version`. The official page is https://grafana.com/docs/k6/latest/set-up/install-k6/.
+
 ## Run locally
 
 ```bash
