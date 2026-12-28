@@ -16,6 +16,7 @@ To read k6 results and write a report, use [docs/reporting-guide.md](docs/report
 | --- | --- | --- |
 | `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and four negative cases | 1 VU, 1 iteration |
 | `tests/load-quotes.js` | Load test of the public `GET /api/quotes` endpoint with thresholds | Ramps to 5 VUs for 35 seconds |
+| `tests/load-pizza-flow.js` | Load test of the authenticated flow: login, pizza recommendation, rating | Ramps to 5 VUs for 35 seconds |
 
 ### Test cases in `tests/smoke.js`
 
@@ -41,11 +42,12 @@ Two notes on how the smoke test behaves:
 - The 401 and 400 responses from the negative cases are registered through `http.expectedStatuses(200, 201, 400, 401)`, so they do not count as failed requests. Without that, expected rejections would look like failures.
 - If TC-SMOKE-04 fails and no pizza id exists, the rating step marks a check as failed instead of skipping silently, so a broken flow cannot pass as green.
 
-### Test case in `tests/load-quotes.js`
+### Test cases in the load tests
 
 | ID | Scenario | Steps | Expected result | Type |
 | --- | --- | --- | --- | --- |
 | TC-LOAD-01 | Public quotes under load | Ramps from 0 to 5 VUs in 10s, holds 5 VUs for 20s, ramps down to 0 in 5s. Each iteration sends `GET /api/quotes` then sleeps 1s | Every request returns 200, and all three thresholds below pass | Load |
+| TC-LOAD-02 | Authenticated flow under load | Same stages. Each iteration logs in, asks for a pizza recommendation with the token, rates the pizza, then sleeps 1s | Login 200 with token, pizza 200 with id and name, rating 201, and all three thresholds pass | Load |
 
 Thresholds in `tests/load-quotes.js`:
 
@@ -79,6 +81,7 @@ Full steps for every platform, upgrade, and troubleshooting: [docs/install-k6.md
 ```bash
 k6 run tests/smoke.js
 k6 run tests/load-quotes.js
+k6 run tests/load-pizza-flow.js
 ```
 
 To target another instance, pass `BASE_URL`:
@@ -100,7 +103,7 @@ Run on 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta:
 
 ## Continuous integration
 
-The GitHub Actions workflow runs `tests/smoke.js` and `tests/load-quotes.js` on every push and pull request. Each run prints a Markdown summary on the job page (checks, failed requests, duration, thresholds) and uploads the raw k6 summary JSON as an artifact. The converter lives in `scripts/summary-to-markdown.js`.
+The GitHub Actions workflow runs `tests/smoke.js`, `tests/load-quotes.js`, and `tests/load-pizza-flow.js` on every push and pull request. Each run prints a Markdown summary on the job page (checks, failed requests, duration, thresholds) and uploads the raw k6 summary JSON as an artifact. The converter lives in `scripts/summary-to-markdown.js`.
 
 ## Tools
 
