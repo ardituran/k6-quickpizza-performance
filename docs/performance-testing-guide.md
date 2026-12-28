@@ -48,6 +48,7 @@ This repository has one smoke scenario and one load scenario:
 - `tests/smoke.js` checks the API works at 1 VU, 1 iteration.
 - `tests/load-quotes.js` ramps to 5 VUs for 35 seconds on one endpoint.
 - `tests/load-pizza-flow.js` ramps to 5 VUs for 35 seconds over the authenticated flow: login, pizza, rating.
+- `tests/stress-quotes.js` raises load in steps to 15 VUs over 60 seconds; `tests/spike-quotes.js` jumps from 2 to 15 VUs and back over 50 seconds.
 
 Source: [Test types in the k6 docs](https://grafana.com/docs/k6/latest/testing-guides/test-types/). Individual pages: [smoke](https://grafana.com/docs/k6/latest/testing-guides/test-types/smoke-testing/), [load](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/), [stress](https://grafana.com/docs/k6/latest/testing-guides/test-types/stress-testing/), [spike](https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/), [soak](https://grafana.com/docs/k6/latest/testing-guides/test-types/soak-testing/), [breakpoint](https://grafana.com/docs/k6/latest/testing-guides/test-types/breakpoint-testing/).
 
