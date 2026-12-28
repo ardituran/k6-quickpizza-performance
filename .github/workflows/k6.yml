@@ -12,11 +12,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
-      - run: k6 run tests/smoke.js
+      - name: Run smoke test
+        run: |
+          mkdir -p summary
+          k6 run --summary-export=summary/smoke.json tests/smoke.js
+      - name: Write summary to job page
+        if: always()
+        run: |
+          if [ -f summary/smoke.json ]; then
+            node scripts/summary-to-markdown.js summary/smoke.json "Smoke test" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload summary file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-summary
+          path: summary/smoke.json
 
   load:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: grafana/setup-k6-action@v1
-      - run: k6 run tests/load-quotes.js
+      - name: Run load test
+        run: |
+          mkdir -p summary
+          k6 run --summary-export=summary/load.json tests/load-quotes.js
+      - name: Write summary to job page
+        if: always()
+        run: |
+          if [ -f summary/load.json ]; then
+            node scripts/summary-to-markdown.js summary/load.json "Load test" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload summary file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-summary
+          path: summary/load.json
