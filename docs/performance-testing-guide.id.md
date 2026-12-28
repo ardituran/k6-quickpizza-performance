@@ -47,6 +47,7 @@ Repo ini punya satu skenario smoke dan satu skenario load:
 
 - `tests/smoke.js` memeriksa API pada 1 VU, 1 iterasi.
 - `tests/load-quotes.js` naik ke 5 VU selama 35 detik pada satu endpoint.
+- `tests/load-pizza-flow.js` naik ke 5 VU selama 35 detik pada alur bertoken: login, pizza, rating.
 
 Sumber: [Jenis performance test di dokumentasi k6](https://grafana.com/docs/k6/latest/testing-guides/test-types/). Halaman per jenis: [smoke](https://grafana.com/docs/k6/latest/testing-guides/test-types/smoke-testing/), [load](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/), [stress](https://grafana.com/docs/k6/latest/testing-guides/test-types/stress-testing/), [spike](https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/), [soak](https://grafana.com/docs/k6/latest/testing-guides/test-types/soak-testing/), [breakpoint](https://grafana.com/docs/k6/latest/testing-guides/test-types/breakpoint-testing/).
 

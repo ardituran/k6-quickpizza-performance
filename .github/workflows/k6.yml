@@ -50,3 +50,25 @@ jobs:
         with:
           name: load-summary
           path: summary/load.json
+
+  load-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run authenticated flow load test
+        run: |
+          mkdir -p summary
+          k6 run --summary-export=summary/load-pizza-flow.json tests/load-pizza-flow.js
+      - name: Write summary to job page
+        if: always()
+        run: |
+          if [ -f summary/load-pizza-flow.json ]; then
+            node scripts/summary-to-markdown.js summary/load-pizza-flow.json "Load flow" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload summary file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-pizza-flow-summary
+          path: summary/load-pizza-flow.json
