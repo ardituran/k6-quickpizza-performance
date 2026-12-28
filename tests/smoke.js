@@ -1,3 +1,8 @@
+// Functional smoke test for the QuickPizza API.
+//
+// Goal: prove that the main API flow works end to end, one step at a time.
+// This is not a load test. It runs one virtual user through the flow once,
+// so a failure points straight at the step that broke.
 import http from "k6/http";
 import { check, group, sleep } from "k6";
 import {
@@ -9,8 +14,11 @@ import {
 } from "../lib/config.js";
 
 export const options = {
+  // One virtual user runs the script one time, so every group runs exactly once.
   vus: 1,
   iterations: 1,
+  // Strict rules: every check must pass and no request may fail.
+  // Result: any broken step turns the whole run red.
   thresholds: {
     checks: ["rate==1"],
     http_req_failed: ["rate==0"],
@@ -18,9 +26,11 @@ export const options = {
 };
 
 // The 401 from the negative case is expected, so it must not count as a failed request.
+// Only 200, 201, and 401 are treated as normal responses here.
 http.setResponseCallback(http.expectedStatuses(200, 201, 401));
 
 export default function () {
+  // Step 1: the service is up at all.
   group("health check", () => {
     const res = http.get(`${BASE_URL}/healthz`);
     check(res, {
@@ -28,6 +38,7 @@ export default function () {
     });
   });
 
+  // Step 2: a public endpoint answers without a token and returns usable data.
   group("public quotes endpoint", () => {
     const res = http.get(`${BASE_URL}/api/quotes`);
     check(res, {
@@ -39,8 +50,10 @@ export default function () {
     });
   });
 
+  // Kept outside the group so later steps can reuse the token.
   let token = "";
 
+  // Step 3: the demo user can log in and gets a token for protected calls.
   group("login as demo user", () => {
     const res = http.post(
       `${BASE_URL}/api/users/token/login`,
@@ -57,8 +70,10 @@ export default function () {
     token = res.json().token || "";
   });
 
+  // Kept outside the group so the rating step can use the created pizza.
   let pizzaId = null;
 
+  // Step 4: with a valid token, the app returns a pizza that follows the request rules.
   group("pizza recommendation with valid token", () => {
     const res = http.post(
       `${BASE_URL}/api/pizza`,
@@ -90,6 +105,8 @@ export default function () {
     pizzaId = res.json().pizza ? res.json().pizza.id : null;
   });
 
+  // Step 5: negative case. Without a token the request must be rejected.
+  // The test expects 401, not success, so a leaked endpoint would fail this check.
   group("pizza recommendation without token is rejected", () => {
     const res = http.post(
       `${BASE_URL}/api/pizza`,
@@ -103,8 +120,11 @@ export default function () {
     });
   });
 
+  // Step 6: rate the pizza from step 4 to close the whole loop.
   group("rating a pizza", () => {
     if (pizzaId === null) {
+      // If step 4 failed there is nothing to rate. Mark this check failed
+      // instead of silently skipping, so the run cannot look green by accident.
       check(null, { "rating skipped because pizza id missing": () => false });
       return;
     }
@@ -123,5 +143,6 @@ export default function () {
     });
   });
 
+  // Small pause at the end of each iteration, like a user reading the result.
   sleep(1);
 }

@@ -128,6 +128,26 @@ Hasil jalan pertama, 22 Desember 2026, 13.47 sampai 13.51 WIB, k6 v2.4.0, dari J
 
 Jalankan keduanya secara lokal seperti di [README](../README.md).
 
+### Kenapa pakai opsi itu?
+
+**Kenapa bentuk stages seperti itu.** Tiga tahap itu adalah puncak kecil: pengguna datang, bertahan, lalu pulang. Tahap naik 10 detik mencegah lonjakan mendadak di detik nol. Tahap tahan 20 detik memberi cukup request untuk membaca p95. Tahap turun 5 detik menutup uji dengan rapi. Angkanya sengaja kecil: seluruh uji hanya 35 detik, cukup singkat untuk CI dan untuk target demo publik.
+
+**Kenapa threshold-nya begitu.** Nilainya cocok untuk demo publik, bukan untuk service level produksi. Toleransi gagal 1% menampung gangguan jaringan sesekali di internet publik. Target p95 1500 ms memberi ruang untuk latensi normal ke host. Target check 99% mengizinkan paling banyak beberapa check gagal dari sekitar seratus request. Di proyek nyata, threshold harus berasal dari target bisnis, misalnya "pencarian harus menjawab di bawah 1 detik untuk 95% pengguna".
+
+**Kenapa executor ini, bukan yang lain.** `stages` memakai executor `ramping-vus`: k6 menjaga virtual user tetap aktif dan masing-masing mengulang skrip. Itu bentuk paling sederhana untuk naik, tahan, dan turun. `smoke.js` memakai `vus: 1` dan `iterations: 1`, yang berperilaku seperti executor `shared-iterations`: satu putaran skrip, lalu berhenti.
+
+Executor k6 lain dan kenapa tidak dipakai di sini:
+
+| Executor | Fungsinya | Kenapa tidak dipakai di sini |
+| --- | --- | --- |
+| `constant-vus` | Jumlah VU tetap selama durasi | Bebannya datar, tidak bisa menunjukkan pola datang dan pulang |
+| `per-vu-iterations` | Tiap VU menjalankan sejumlah iterasi tetap | Cocok untuk smoke, tetapi tidak mengukur perilaku sepanjang waktu |
+| `constant-arrival-rate` | Request per detik tetap | Lebih dekat ke target trafik nyata, tetapi butuh laju target yang diketahui plus `preAllocatedVUs` dan `maxVUs` |
+| `ramping-arrival-rate` | Laju request berubah menurut waktu | Setelan tambahannya sama, berlebihan untuk demo ini |
+| `externally-controlled` | Proses lain mengatur skala VU saat berjalan | Butuh antarmuka kontrol, berlebihan untuk repo portofolio |
+
+Stress, soak, spike, dan breakpoint adalah jenis uji (bagian 2), bukan executor. Semuanya memakai executor yang sama dengan bentuk berbeda.
+
 ## 7. Contoh kasus nyata
 
 Pola di bawah ini umum terjadi di industri dan ditulis tanpa data dari perusahaan mana pun. Tiap kasus menyebut jenis uji dan metrik yang biasanya mengungkapkannya.
