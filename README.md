@@ -92,6 +92,10 @@ Run on 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta:
 | `tests/smoke.js` | 12/12 checks passed, 0% failed requests, p95 338 ms |
 | `tests/load-quotes.js` | 108 requests, 0% failed, p95 297 ms, max 589 ms |
 
+## Continuous integration
+
+The GitHub Actions workflow runs `tests/smoke.js` and `tests/load-quotes.js` on every push and pull request. Each run prints a Markdown summary on the job page (checks, failed requests, duration, thresholds) and uploads the raw k6 summary JSON as an artifact. The converter lives in `scripts/summary-to-markdown.js`.
+
 ## Tools
 
 - Grafana k6 v2.4.0
