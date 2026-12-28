@@ -72,3 +72,49 @@ jobs:
         with:
           name: load-pizza-flow-summary
           path: summary/load-pizza-flow.json
+
+  stress:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run stress test
+        run: |
+          mkdir -p summary
+          k6 run --summary-export=summary/stress.json tests/stress-quotes.js
+      - name: Write summary to job page
+        if: always()
+        run: |
+          if [ -f summary/stress.json ]; then
+            node scripts/summary-to-markdown.js summary/stress.json "Stress test" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload summary file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stress-summary
+          path: summary/stress.json
+
+  spike:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run spike test
+        run: |
+          mkdir -p summary
+          k6 run --summary-export=summary/spike.json tests/spike-quotes.js
+      - name: Write summary to job page
+        if: always()
+        run: |
+          if [ -f summary/spike.json ]; then
+            node scripts/summary-to-markdown.js summary/spike.json "Spike test" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload summary file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spike-summary
+          path: summary/spike.json

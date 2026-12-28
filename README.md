@@ -17,6 +17,8 @@ To read k6 results and write a report, use [docs/reporting-guide.md](docs/report
 | `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and four negative cases | 1 VU, 1 iteration |
 | `tests/load-quotes.js` | Load test of the public `GET /api/quotes` endpoint with thresholds | Ramps to 5 VUs for 35 seconds |
 | `tests/load-pizza-flow.js` | Load test of the authenticated flow: login, pizza recommendation, rating | Ramps to 5 VUs for 35 seconds |
+| `tests/stress-quotes.js` | Stress test of `GET /api/quotes`: raises load in steps to look for slowdown or failures | Ramps 0 to 5 to 10 to 15 VUs, 60 seconds |
+| `tests/spike-quotes.js` | Spike test of `GET /api/quotes`: sudden jump from 2 to 15 VUs, then back to baseline | 2 VUs baseline, 15 VUs peak, 50 seconds |
 
 ### Test cases in `tests/smoke.js`
 
@@ -48,6 +50,8 @@ Two notes on how the smoke test behaves:
 | --- | --- | --- | --- | --- |
 | TC-LOAD-01 | Public quotes under load | Ramps from 0 to 5 VUs in 10s, holds 5 VUs for 20s, ramps down to 0 in 5s. Each iteration sends `GET /api/quotes` then sleeps 1s | Every request returns 200, and all three thresholds below pass | Load |
 | TC-LOAD-02 | Authenticated flow under load | Same stages. Each iteration logs in, asks for a pizza recommendation with the token, rates the pizza, then sleeps 1s | Login 200 with token, pizza 200 with id and name, rating 201, and all three thresholds pass | Load |
+| TC-STRESS-01 | Public quotes under stress | Ramps 0 to 5 VUs in 10s, 10 VUs in 20s, 15 VUs in 20s, down to 0 in 10s. Each iteration sends `GET /api/quotes` then sleeps 1s | Every request returns 200; failed requests below 5% (run aborts early above that), p95 below 3000 ms, checks above 95% | Stress |
+| TC-SPIKE-01 | Public quotes under spike | 2 VUs for 10s, jump to 15 VUs in 5s, hold 10s, drop to 2 VUs in 5s, stay 10s, down to 0 in 5s | Every request returns 200; failed requests below 10%, p95 below 3000 ms, checks above 90% | Spike |
 
 Thresholds in `tests/load-quotes.js`:
 
@@ -82,6 +86,8 @@ Full steps for every platform, upgrade, and troubleshooting: [docs/install-k6.md
 k6 run tests/smoke.js
 k6 run tests/load-quotes.js
 k6 run tests/load-pizza-flow.js
+k6 run tests/stress-quotes.js
+k6 run tests/spike-quotes.js
 ```
 
 To target another instance, pass `BASE_URL`:
@@ -103,7 +109,7 @@ Run on 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta:
 
 ## Continuous integration
 
-The GitHub Actions workflow runs `tests/smoke.js`, `tests/load-quotes.js`, and `tests/load-pizza-flow.js` on every push and pull request. Each run prints a Markdown summary on the job page (checks, failed requests, duration, thresholds) and uploads the raw k6 summary JSON as an artifact. The converter lives in `scripts/summary-to-markdown.js`.
+The GitHub Actions workflow runs `tests/smoke.js`, `tests/load-quotes.js`, and `tests/load-pizza-flow.js` on every push and pull request. The stress and spike jobs run only when the workflow is started manually (`workflow_dispatch`), so a normal pull request does not push the shared demo hard. Each run prints a Markdown summary on the job page (checks, failed requests, duration, thresholds) and uploads the raw k6 summary JSON as an artifact. The converter lives in `scripts/summary-to-markdown.js`.
 
 ## Tools
 
