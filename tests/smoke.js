@@ -26,8 +26,9 @@ export const options = {
 };
 
 // The 401 from the negative case is expected, so it must not count as a failed request.
-// Only 200, 201, and 401 are treated as normal responses here.
-http.setResponseCallback(http.expectedStatuses(200, 201, 401));
+// Only 200, 201, 400, and 401 are treated as normal responses here.
+// 400 and 401 appear in the negative cases below and are expected there.
+http.setResponseCallback(http.expectedStatuses(200, 201, 400, 401));
 
 export default function () {
   // Step 1: the service is up at all.
@@ -120,7 +121,26 @@ export default function () {
     });
   });
 
-  // Step 6: rate the pizza from step 4 to close the whole loop.
+  // Step 6: a made-up token must get the same 401 as no token at all.
+  group("pizza recommendation with invalid token is rejected", () => {
+    const res = http.post(
+      `${BASE_URL}/api/pizza`,
+      JSON.stringify(PIZZA_RESTRICTIONS),
+      {
+        headers: {
+          ...JSON_HEADERS,
+          Authorization: "token invalid-token-123",
+        },
+      }
+    );
+    check(res, {
+      "invalid token returns 401": (r) => r.status === 401,
+      "invalid token error body explains authentication failed": (r) =>
+        r.json().error === "authentication failed",
+    });
+  });
+
+  // Step 7: rate the pizza from step 4 to close the whole loop.
   group("rating a pizza", () => {
     if (pizzaId === null) {
       // If step 4 failed there is nothing to rate. Mark this check failed
@@ -140,6 +160,59 @@ export default function () {
     );
     check(res, {
       "rating returns 201": (r) => r.status === 201,
+    });
+  });
+
+  // Step 8: rating without a token must also be rejected.
+  group("rating without token is rejected", () => {
+    const res = http.post(
+      `${BASE_URL}/api/ratings`,
+      JSON.stringify({ pizza_id: pizzaId === null ? 1 : pizzaId, stars: 5 }),
+      { headers: JSON_HEADERS }
+    );
+    check(res, {
+      "rating without token returns 401": (r) => r.status === 401,
+      "rating error body explains authentication failed": (r) =>
+        r.json().error === "authentication failed",
+    });
+  });
+
+  // Step 9: stars outside 1 to 5 must be rejected with a clear message.
+  group("rating with invalid stars is rejected", () => {
+    const res = http.post(
+      `${BASE_URL}/api/ratings`,
+      JSON.stringify({ pizza_id: pizzaId === null ? 1 : pizzaId, stars: 9 }),
+      {
+        headers: {
+          ...JSON_HEADERS,
+          Authorization: `token ${token}`,
+        },
+      }
+    );
+    check(res, {
+      "invalid stars returns 400": (r) => r.status === 400,
+      "stars error body explains the valid range": (r) =>
+        r.json().error === "number of stars must be between 1 and 5 (inclusive)",
+    });
+  });
+
+  // Step 10: rating a pizza that does not exist must fail with a clear message.
+  group("rating for unknown pizza is rejected", () => {
+    const missingPizzaId = 999999999;
+    const res = http.post(
+      `${BASE_URL}/api/ratings`,
+      JSON.stringify({ pizza_id: missingPizzaId, stars: 5 }),
+      {
+        headers: {
+          ...JSON_HEADERS,
+          Authorization: `token ${token}`,
+        },
+      }
+    );
+    check(res, {
+      "unknown pizza returns 400": (r) => r.status === 400,
+      "unknown pizza error body names the missing id": (r) =>
+        r.json().error === `pizza ID ${missingPizzaId} not found`,
     });
   });
 

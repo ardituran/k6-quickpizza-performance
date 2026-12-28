@@ -116,7 +116,7 @@ Source: [Metrics in the k6 docs](https://grafana.com/docs/k6/latest/using-k6/met
 
 `tests/smoke.js` checks more of the API: health check, public quotes, login, pizza recommendation, rating, and one negative case without a token. Two details worth noting:
 
-- `http.setResponseCallback(http.expectedStatuses(200, 201, 401))` marks 401 as expected, so the negative case does not count as a failed request.
+- `http.setResponseCallback(http.expectedStatuses(200, 201, 400, 401))` marks 400 and 401 as expected, so the negative cases do not count as failed requests.
 - Thresholds are strict: `checks` rate must be 1 and `http_req_failed` rate must be 0.
 
 First run results, 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta:

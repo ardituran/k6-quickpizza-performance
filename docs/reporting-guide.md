@@ -91,5 +91,5 @@ See [sample-report.md](sample-report.md). It fills the template with a real run 
 ## 6. What this repository can and cannot report
 
 - It reports on the public QuickPizza demo, which is shared with other users. Results include noise from the internet and from other people's tests.
-- It covers 8 smoke test cases over the API and one load test on `GET /api/quotes`. It does not cover the browser UI, database internals, or other endpoints under load yet.
+- It covers 12 smoke test cases over the API and one load test on `GET /api/quotes`. It does not cover the browser UI, database internals, or other endpoints under load yet.
 - It reports functional pass and fail per check, and load behavior for one endpoint. It does not produce server-side CPU or memory data because the demo does not expose it.
