@@ -49,6 +49,7 @@ Repo ini punya satu skenario smoke dan satu skenario load:
 - `tests/load-quotes.js` naik ke 5 VU selama 35 detik pada satu endpoint.
 - `tests/load-pizza-flow.js` naik ke 5 VU selama 35 detik pada alur bertoken: login, pizza, rating.
 - `tests/stress-quotes.js` menaikkan beban bertahap ke 15 VU selama 60 detik; `tests/spike-quotes.js` melompat dari 2 ke 15 VU lalu kembali selama 50 detik.
+- `tests/soak-quotes.js` menahan 5 VU tetap stabil untuk run panjang, 5 menit secara bawaan dan bisa diubah dengan `SOAK_DURATION`.
 
 Sumber: [Jenis performance test di dokumentasi k6](https://grafana.com/docs/k6/latest/testing-guides/test-types/). Halaman per jenis: [smoke](https://grafana.com/docs/k6/latest/testing-guides/test-types/smoke-testing/), [load](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/), [stress](https://grafana.com/docs/k6/latest/testing-guides/test-types/stress-testing/), [spike](https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/), [soak](https://grafana.com/docs/k6/latest/testing-guides/test-types/soak-testing/), [breakpoint](https://grafana.com/docs/k6/latest/testing-guides/test-types/breakpoint-testing/).
 
@@ -136,13 +137,13 @@ Jalankan keduanya secara lokal seperti di [README](../README.md).
 
 **Kenapa threshold-nya begitu.** Nilainya cocok untuk demo publik, bukan untuk service level produksi. Toleransi gagal 1% menampung gangguan jaringan sesekali di internet publik. Target p95 1500 ms memberi ruang untuk latensi normal ke host. Target check 99% mengizinkan paling banyak beberapa check gagal dari sekitar seratus request. Di proyek nyata, threshold harus berasal dari target bisnis, misalnya "pencarian harus menjawab di bawah 1 detik untuk 95% pengguna".
 
-**Kenapa executor ini, bukan yang lain.** `stages` memakai executor `ramping-vus`: k6 menjaga virtual user tetap aktif dan masing-masing mengulang skrip. Itu bentuk paling sederhana untuk naik, tahan, dan turun. `smoke.js` memakai `vus: 1` dan `iterations: 1`, yang berperilaku seperti executor `shared-iterations`: satu putaran skrip, lalu berhenti.
+**Kenapa executor ini, bukan yang lain.** `stages` memakai executor `ramping-vus`: k6 menjaga virtual user tetap aktif dan masing-masing mengulang skrip. Itu bentuk paling sederhana untuk naik, tahan, dan turun. `smoke.js` memakai `vus: 1` dan `iterations: 1`, yang berperilaku seperti executor `shared-iterations`: satu putaran skrip, lalu berhenti. `soak-quotes.js` memakai executor `constant-vus` dengan sengaja: soak butuh beban datar dan panjang, bukan ramp.
 
 Executor k6 lain dan kenapa tidak dipakai di sini:
 
 | Executor | Fungsinya | Kenapa tidak dipakai di sini |
 | --- | --- | --- |
-| `constant-vus` | Jumlah VU tetap selama durasi | Bebannya datar, tidak bisa menunjukkan pola datang dan pulang |
+| `constant-vus` | Jumlah VU tetap selama durasi | Dipakai `soak-quotes.js`; uji load butuh bentuk ramp, jadi memakai `ramping-vus` |
 | `per-vu-iterations` | Tiap VU menjalankan sejumlah iterasi tetap | Cocok untuk smoke, tetapi tidak mengukur perilaku sepanjang waktu |
 | `constant-arrival-rate` | Request per detik tetap | Lebih dekat ke target trafik nyata, tetapi butuh laju target yang diketahui plus `preAllocatedVUs` dan `maxVUs` |
 | `ramping-arrival-rate` | Laju request berubah menurut waktu | Setelan tambahannya sama, berlebihan untuk demo ini |

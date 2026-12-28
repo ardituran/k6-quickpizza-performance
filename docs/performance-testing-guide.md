@@ -49,6 +49,7 @@ This repository has one smoke scenario and one load scenario:
 - `tests/load-quotes.js` ramps to 5 VUs for 35 seconds on one endpoint.
 - `tests/load-pizza-flow.js` ramps to 5 VUs for 35 seconds over the authenticated flow: login, pizza, rating.
 - `tests/stress-quotes.js` raises load in steps to 15 VUs over 60 seconds; `tests/spike-quotes.js` jumps from 2 to 15 VUs and back over 50 seconds.
+- `tests/soak-quotes.js` holds 5 VUs steady for a long run, 5 minutes by default and adjustable with `SOAK_DURATION`.
 
 Source: [Test types in the k6 docs](https://grafana.com/docs/k6/latest/testing-guides/test-types/). Individual pages: [smoke](https://grafana.com/docs/k6/latest/testing-guides/test-types/smoke-testing/), [load](https://grafana.com/docs/k6/latest/testing-guides/test-types/load-testing/), [stress](https://grafana.com/docs/k6/latest/testing-guides/test-types/stress-testing/), [spike](https://grafana.com/docs/k6/latest/testing-guides/test-types/spike-testing/), [soak](https://grafana.com/docs/k6/latest/testing-guides/test-types/soak-testing/), [breakpoint](https://grafana.com/docs/k6/latest/testing-guides/test-types/breakpoint-testing/).
 
@@ -136,13 +137,13 @@ Run both locally as shown in the [README](../README.md).
 
 **Why these thresholds.** The values fit a public demo, not a production service level. A 1% failure allowance absorbs an occasional network blip on the public internet. The 1500 ms p95 target leaves room for normal latency to the host. The 99% check target allows at most a few failed checks out of about a hundred requests. In a real project, the threshold should come from a business target, such as "search must answer within 1 second for 95% of users".
 
-**Why this executor, and not another.** `stages` uses the `ramping-vus` executor: k6 keeps virtual users active and each one loops the script. That is the simplest shape for a ramp up, hold, and down. `smoke.js` uses `vus: 1` and `iterations: 1`, which behaves like the `shared-iterations` executor: one run of the script, then stop.
+**Why this executor, and not another.** `stages` uses the `ramping-vus` executor: k6 keeps virtual users active and each one loops the script. That is the simplest shape for a ramp up, hold, and down. `smoke.js` uses `vus: 1` and `iterations: 1`, which behaves like the `shared-iterations` executor: one run of the script, then stop. `soak-quotes.js` uses the `constant-vus` executor on purpose: a soak test needs a flat, long load, not a ramp.
 
 Other k6 executors and why they are not used here:
 
 | Executor | What it does | Why not here |
 | --- | --- | --- |
-| `constant-vus` | Fixed number of VUs for a duration | Keeps load flat, cannot show the arrival and departure shape |
+| `constant-vus` | Fixed number of VUs for a duration | Used by `soak-quotes.js`; the load test needs a ramp shape, so it uses `ramping-vus` |
 | `per-vu-iterations` | Each VU runs a fixed number of iterations | Good for smoke, but does not measure behaviour over time |
 | `constant-arrival-rate` | Fixed requests per second | Closer to a real traffic target, but needs known target rate plus `preAllocatedVUs` and `maxVUs` |
 | `ramping-arrival-rate` | Request rate changed over time | Same extra setup, more than this demo needs |

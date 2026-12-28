@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      soak_duration:
+        description: "Soak test duration, for example 5m or 30m"
+        default: "5m"
+        type: string
 
 jobs:
   smoke:
@@ -118,3 +123,27 @@ jobs:
         with:
           name: spike-summary
           path: summary/spike.json
+
+  soak:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run soak test
+        run: |
+          mkdir -p summary
+          k6 run -e SOAK_DURATION="${{ inputs.soak_duration }}" --summary-export=summary/soak.json tests/soak-quotes.js
+      - name: Write summary to job page
+        if: always()
+        run: |
+          if [ -f summary/soak.json ]; then
+            node scripts/summary-to-markdown.js summary/soak.json "Soak test" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload summary file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soak-summary
+          path: summary/soak.json
