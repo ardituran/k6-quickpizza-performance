@@ -190,6 +190,10 @@ If slow responses or errors cost users time or money, at least a smoke and a loa
 - Write the threshold before the run, not after. Choosing a limit after seeing numbers is not a test.
 - Keep the target and the numbers in the report so someone else can repeat the run.
 
+## Next step
+
+Install k6 first if you have not yet: [docs/install-k6.md](install-k6.md). Then read the scenario files in `tests/`, run them locally as shown in the [README](../README.md), and change the thresholds to see how a failing rule looks.
+
 ## References
 
 1. Grafana k6 official documentation: https://grafana.com/docs/k6/latest/
