@@ -128,6 +128,26 @@ First run results, 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta
 
 Run both locally as shown in the [README](../README.md).
 
+### Why these options?
+
+**Why the stages look like that.** The three stages are a small peak: users arrive, stay, then leave. A 10 second ramp avoids a sudden burst at second zero. A 20 second hold gives enough requests to read p95. A 5 second ramp down ends the run cleanly. The numbers are small on purpose: the whole run takes 35 seconds, short enough for CI and for a public demo target.
+
+**Why these thresholds.** The values fit a public demo, not a production service level. A 1% failure allowance absorbs an occasional network blip on the public internet. The 1500 ms p95 target leaves room for normal latency to the host. The 99% check target allows at most a few failed checks out of about a hundred requests. In a real project, the threshold should come from a business target, such as "search must answer within 1 second for 95% of users".
+
+**Why this executor, and not another.** `stages` uses the `ramping-vus` executor: k6 keeps virtual users active and each one loops the script. That is the simplest shape for a ramp up, hold, and down. `smoke.js` uses `vus: 1` and `iterations: 1`, which behaves like the `shared-iterations` executor: one run of the script, then stop.
+
+Other k6 executors and why they are not used here:
+
+| Executor | What it does | Why not here |
+| --- | --- | --- |
+| `constant-vus` | Fixed number of VUs for a duration | Keeps load flat, cannot show the arrival and departure shape |
+| `per-vu-iterations` | Each VU runs a fixed number of iterations | Good for smoke, but does not measure behaviour over time |
+| `constant-arrival-rate` | Fixed requests per second | Closer to a real traffic target, but needs known target rate plus `preAllocatedVUs` and `maxVUs` |
+| `ramping-arrival-rate` | Request rate changed over time | Same extra setup, more than this demo needs |
+| `externally-controlled` | Another process scales VUs while running | Needs a control interface, overkill for a portfolio run |
+
+Stress, soak, spike, and breakpoint are test types (section 2), not executors. They reuse the same executors with a different shape.
+
 ## 7. What real cases look like
 
 The patterns below are common in the industry and written without data from any employer. For each one, the test type and metric that reveal it are included.
