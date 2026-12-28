@@ -116,7 +116,7 @@ Sumber: [Metrik di dokumentasi k6](https://grafana.com/docs/k6/latest/using-k6/m
 
 `tests/smoke.js` memeriksa lebih banyak bagian API: health check, quotes publik, login, rekomendasi pizza, rating, dan satu kasus negatif tanpa token. Dua hal yang perlu dicatat:
 
-- `http.setResponseCallback(http.expectedStatuses(200, 201, 401))` menandai 401 sebagai status yang diharapkan, jadi kasus negatif itu tidak dihitung sebagai request gagal.
+- `http.setResponseCallback(http.expectedStatuses(200, 201, 400, 401))` menandai 400 dan 401 sebagai status yang diharapkan, jadi kasus negatif itu tidak dihitung sebagai request gagal.
 - Threshold-nya ketat: rate `checks` harus 1 dan rate `http_req_failed` harus 0.
 
 Hasil jalan pertama, 22 Desember 2026, 13.47 sampai 13.51 WIB, k6 v2.4.0, dari Jakarta:

@@ -8,11 +8,13 @@ This repository is one of my QA automation portfolio pieces: scenario design, ne
 
 New to performance testing? Start with [docs/performance-testing-guide.md](docs/performance-testing-guide.md) (English) or [docs/performance-testing-guide.id.md](docs/performance-testing-guide.id.md) (Bahasa Indonesia): what performance testing is, the main test types, what k6 does, and common real-world cases.
 
+To read k6 results and write a report, use [docs/reporting-guide.md](docs/reporting-guide.md) or [docs/reporting-guide.id.md](docs/reporting-guide.id.md), with a blank template in [docs/report-template.md](docs/report-template.md) and a filled example in [docs/sample-report.md](docs/sample-report.md).
+
 ## What is covered
 
 | File | Purpose | Load |
 | --- | --- | --- |
-| `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and one negative case without a token | 1 VU, 1 iteration |
+| `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and four negative cases | 1 VU, 1 iteration |
 | `tests/load-quotes.js` | Load test of the public `GET /api/quotes` endpoint with thresholds | Ramps to 5 VUs for 35 seconds |
 
 ### Test cases in `tests/smoke.js`
@@ -27,12 +29,16 @@ New to performance testing? Start with [docs/performance-testing-guide.md](docs/
 | TC-SMOKE-06 | Vegetarian restriction respected | Check the ingredients of the pizza from TC-SMOKE-04 | Every ingredient has `vegetarian` true | Positive |
 | TC-SMOKE-07 | Pizza recommendation without token | Send `POST /api/pizza` without `Authorization` | Status 401, body error is `authentication failed` | Negative |
 | TC-SMOKE-08 | Rate a pizza | Send `POST /api/ratings` with `pizza_id` from TC-SMOKE-04 and 5 stars | Status 201 | Positive |
+| TC-SMOKE-09 | Pizza recommendation with invalid token | Send `POST /api/pizza` with a made-up token | Status 401, body error is `authentication failed` | Negative |
+| TC-SMOKE-10 | Rate without token | Send `POST /api/ratings` without `Authorization` | Status 401, body error is `authentication failed` | Negative |
+| TC-SMOKE-11 | Rate with invalid stars | Send `POST /api/ratings` with a valid token and 9 stars | Status 400, body error is `number of stars must be between 1 and 5 (inclusive)` | Negative |
+| TC-SMOKE-12 | Rate an unknown pizza | Send `POST /api/ratings` with a valid token and `pizza_id` 999999999 | Status 400, body error is `pizza ID 999999999 not found` | Negative |
 
-These eight test cases produce 12 checks in one run.
+These twelve test cases produce 20 checks in one run.
 
 Two notes on how the smoke test behaves:
 
-- The 401 from TC-SMOKE-07 is registered through `http.expectedStatuses(200, 201, 401)`, so it does not count as a failed request. Without that, the negative case would look like a failure.
+- The 401 and 400 responses from the negative cases are registered through `http.expectedStatuses(200, 201, 400, 401)`, so they do not count as failed requests. Without that, expected rejections would look like failures.
 - If TC-SMOKE-04 fails and no pizza id exists, the rating step marks a check as failed instead of skipping silently, so a broken flow cannot pass as green.
 
 ### Test case in `tests/load-quotes.js`

@@ -91,5 +91,5 @@ Lihat [sample-report.id.md](sample-report.id.md). Isinya memakai templat dengan 
 ## 6. Apa yang bisa dan tidak bisa dilaporkan repo ini
 
 - Repo ini melaporkan demo publik QuickPizza, yang dipakai bersama pengguna lain. Hasilnya mengandung noise dari internet dan dari uji orang lain.
-- Cakupannya 8 test case smoke lewat API dan satu uji load pada `GET /api/quotes`. Belum mencakup UI browser, isi database, atau endpoint lain di bawah beban.
+- Cakupannya 12 test case smoke lewat API dan satu uji load pada `GET /api/quotes`. Belum mencakup UI browser, isi database, atau endpoint lain di bawah beban.
 - Repo ini melaporkan lulus atau gagal fungsional per check, dan perilaku beban untuk satu endpoint. Repo ini tidak menghasilkan data CPU atau memori sisi server karena demo tidak menyediakannya.
