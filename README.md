@@ -1,5 +1,7 @@
 # k6 QuickPizza Performance Portfolio
 
+[![k6](https://github.com/ardituran/k6-quickpizza-performance/actions/workflows/k6.yml/badge.svg)](https://github.com/ardituran/k6-quickpizza-performance/actions/workflows/k6.yml)
+
 Performance test portfolio for the public QuickPizza demo at `https://quickpizza.grafana.com`, written with Grafana k6. QuickPizza is Grafana's own demo app for load testing practice, so the test load stays on a target that expects it.
 
 This repository is one of my QA automation portfolio pieces: scenario design, negative cases, thresholds, and continuous integration.
@@ -13,24 +15,39 @@ New to performance testing? Start with [docs/performance-testing-guide.md](docs/
 | `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and one negative case without a token | 1 VU, 1 iteration |
 | `tests/load-quotes.js` | Load test of the public `GET /api/quotes` endpoint with thresholds | Ramps to 5 VUs for 35 seconds |
 
-`tests/smoke.js` checks these points:
+### Test cases in `tests/smoke.js`
 
-1. `GET /healthz` returns 200.
-2. `GET /api/quotes` returns 200 with a non-empty `quotes` array.
-3. Login as the public demo user returns 200 with a token.
-4. `POST /api/pizza` with a valid token returns 200 with an id and a name.
-5. The recommendation respects the excluded ingredients (`anchovies`, `bacon`).
-6. The recommendation respects the vegetarian restriction.
-7. `POST /api/pizza` without a token returns 401 with `{"error":"authentication failed"}`.
-8. `POST /api/ratings` for the created pizza returns 201.
+| ID | Scenario | Steps | Expected result | Type |
+| --- | --- | --- | --- | --- |
+| TC-SMOKE-01 | Health check | Send `GET /healthz` | Status 200 | Positive |
+| TC-SMOKE-02 | Public quotes | Send `GET /api/quotes` | Status 200, body has `quotes` array with at least one item | Positive |
+| TC-SMOKE-03 | Demo user login | Send `POST /api/users/token/login` with demo credentials | Status 200, body has a non-empty `token` | Positive |
+| TC-SMOKE-04 | Pizza recommendation with token | Send `POST /api/pizza` with the token and restrictions | Status 200, body has `pizza.id` as number and `pizza.name` as text | Positive |
+| TC-SMOKE-05 | Excluded ingredients respected | Check the ingredients of the pizza from TC-SMOKE-04 | No ingredient named `anchovies` or `bacon` | Positive |
+| TC-SMOKE-06 | Vegetarian restriction respected | Check the ingredients of the pizza from TC-SMOKE-04 | Every ingredient has `vegetarian` true | Positive |
+| TC-SMOKE-07 | Pizza recommendation without token | Send `POST /api/pizza` without `Authorization` | Status 401, body error is `authentication failed` | Negative |
+| TC-SMOKE-08 | Rate a pizza | Send `POST /api/ratings` with `pizza_id` from TC-SMOKE-04 and 5 stars | Status 201 | Positive |
 
-The 401 from the negative case is registered through `http.expectedStatuses(200, 201, 401)`, so it does not count as a failed request.
+These eight test cases produce 12 checks in one run.
+
+Two notes on how the smoke test behaves:
+
+- The 401 from TC-SMOKE-07 is registered through `http.expectedStatuses(200, 201, 401)`, so it does not count as a failed request. Without that, the negative case would look like a failure.
+- If TC-SMOKE-04 fails and no pizza id exists, the rating step marks a check as failed instead of skipping silently, so a broken flow cannot pass as green.
+
+### Test case in `tests/load-quotes.js`
+
+| ID | Scenario | Steps | Expected result | Type |
+| --- | --- | --- | --- | --- |
+| TC-LOAD-01 | Public quotes under load | Ramps from 0 to 5 VUs in 10s, holds 5 VUs for 20s, ramps down to 0 in 5s. Each iteration sends `GET /api/quotes` then sleeps 1s | Every request returns 200, and all three thresholds below pass | Load |
 
 Thresholds in `tests/load-quotes.js`:
 
-- `http_req_failed` below 1%.
-- `http_req_duration` p95 below 1500 ms.
-- `checks` above 99%.
+| Metric | Threshold | Meaning |
+| --- | --- | --- |
+| `http_req_failed` | `rate<0.01` | At most 1% of requests may fail |
+| `http_req_duration` | `p(95)<1500` | 95% of requests must finish under 1500 ms |
+| `checks` | `rate>0.99` | More than 99% of checks must pass |
 
 ## Install k6
 
@@ -83,3 +100,7 @@ Run on 22 December 2026, 13.47 to 13.51 WIB, k6 v2.4.0, from Jakarta:
 ## About me
 
 QA Engineer with 10+ years in manual and exploratory testing. I test web, mobile, and API flows, and I use k6 to check how an API behaves under load. My resume: [ardituran/idris-ardi-resume](https://github.com/ardituran/idris-ardi-resume).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
