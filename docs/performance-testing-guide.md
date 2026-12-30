@@ -117,7 +117,7 @@ Source: [Metrics in the k6 docs](https://grafana.com/docs/k6/latest/using-k6/met
 2. `options.thresholds` sets three rules: `http_req_failed` rate below 0.01, `http_req_duration` p95 below 1500 ms, and `checks` rate above 0.99.
 3. The `default` function sends `GET /api/quotes`, checks status 200, then sleeps 1 second before repeating. The sleep acts as think time, like a real user pausing between actions.
 
-`tests/smoke.js` checks more of the API: health check, public quotes, login, pizza recommendation, rating, and one negative case without a token. Two details worth noting:
+`tests/smoke.js` checks more of the API: health check, public quotes, login, pizza recommendation, rating, and five negative cases: pizza without a token, pizza with an invalid token, rating without a token, rating with invalid stars, and rating for an unknown pizza. Two details worth noting:
 
 - `http.setResponseCallback(http.expectedStatuses(200, 201, 400, 401))` marks 400 and 401 as expected, so the negative cases do not count as failed requests.
 - Thresholds are strict: `checks` rate must be 1 and `http_req_failed` rate must be 0.
