@@ -16,7 +16,7 @@ Repo overview, FAQ, and docs index: [docs/repo-card.md](docs/repo-card.md).
 
 | File | Purpose | Load |
 | --- | --- | --- |
-| `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and four negative cases | 1 VU, 1 iteration |
+| `tests/smoke.js` | Functional smoke over the API: health check, public quotes, login, pizza recommendation, rating, and five negative cases | 1 VU, 1 iteration |
 | `tests/load-quotes.js` | Load test of the public `GET /api/quotes` endpoint with thresholds | Ramps to 5 VUs for 35 seconds |
 | `tests/load-pizza-flow.js` | Load test of the authenticated flow: login, pizza recommendation, rating | Ramps to 5 VUs for 35 seconds |
 | `tests/stress-quotes.js` | Stress test of `GET /api/quotes`: raises load in steps to look for slowdown or failures | Ramps 0 to 5 to 10 to 15 VUs, 60 seconds |
