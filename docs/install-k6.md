@@ -2,7 +2,7 @@
 
 This page covers every common way to install k6: package managers for Linux, macOS, and Windows, Docker, and the standalone binary. Pick one method, verify with `k6 version`, then run the tests as shown in the [README](../README.md).
 
-Bahasa Indonesia: [docs/install-k6.id.md](install-k6.id.md).
+Bahasa Indonesia: [docs/install-k6-id.md](install-k6-id.md).
 
 Official source: https://grafana.com/docs/k6/latest/set-up/install-k6/
 
@@ -118,4 +118,4 @@ If the problem is not listed there, open an issue in the k6 repository: https://
 - Run the tests in this repository: see [README](../README.md).
 - Learn how to write and run a k6 script: https://grafana.com/docs/k6/latest/get-started/running-k6/
 - Optional editor support and autocomplete: https://grafana.com/docs/k6/latest/set-up/configure-k6-intellisense/
-- New to performance testing? Read the guide: [English](performance-testing-guide.md) or [Bahasa Indonesia](performance-testing-guide.id.md).
+- New to performance testing? Read the guide: [English](performance-testing-guide.md) or [Bahasa Indonesia](performance-testing-guide-id.md).

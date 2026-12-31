@@ -2,7 +2,7 @@
 
 This guide explains performance testing from zero, then walks through what this repository does and how to run it. It is written for QA engineers at any level: junior, middle, or senior. No prior performance testing knowledge is assumed.
 
-Versi bahasa Indonesia: [docs/performance-testing-guide.id.md](performance-testing-guide.id.md).
+Versi bahasa Indonesia: [docs/performance-testing-guide-id.md](performance-testing-guide-id.md).
 
 ## How to read this guide
 

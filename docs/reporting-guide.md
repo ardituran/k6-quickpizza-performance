@@ -2,7 +2,7 @@
 
 A k6 run prints a lot of numbers at the end. This guide shows which numbers matter, what they mean, and how to turn them into a short report someone can act on.
 
-Bahasa Indonesia: [docs/reporting-guide.id.md](reporting-guide.id.md). A ready-to-fill template is in [report-template.md](report-template.md), and a filled example is in [sample-report.md](sample-report.md).
+Bahasa Indonesia: [docs/reporting-guide-id.md](reporting-guide-id.md). A ready-to-fill template is in [report-template.md](report-template.md), and a filled example is in [sample-report.md](sample-report.md).
 
 Official references: [End-of-test summary](https://grafana.com/docs/k6/latest/results-output/end-of-test/), [Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/), [Metrics](https://grafana.com/docs/k6/latest/using-k6/metrics/).
 

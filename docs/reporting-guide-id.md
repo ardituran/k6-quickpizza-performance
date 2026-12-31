@@ -2,7 +2,7 @@
 
 Run k6 mencetak banyak angka di akhir. Panduan ini menunjukkan angka mana yang penting, apa artinya, dan cara mengubahnya jadi report pendek yang bisa ditindaklanjuti.
 
-English version: [docs/reporting-guide.md](reporting-guide.md). Templat siap isi ada di [report-template.id.md](report-template.id.md), contoh terisi ada di [sample-report.id.md](sample-report.id.md).
+English version: [docs/reporting-guide.md](reporting-guide.md). Templat siap isi ada di [report-template-id.md](report-template-id.md), contoh terisi ada di [sample-report-id.md](sample-report-id.md).
 
 Referensi resmi: [Ringkasan akhir uji](https://grafana.com/docs/k6/latest/results-output/end-of-test/), [Threshold](https://grafana.com/docs/k6/latest/using-k6/thresholds/), [Metrik](https://grafana.com/docs/k6/latest/using-k6/metrics/).
 
@@ -86,7 +86,7 @@ Pembacaan dan temuan ditulis dalam kalimat utuh. Tabel tanpa pembacaan membuat p
 
 ## 5. Contoh terisi
 
-Lihat [sample-report.id.md](sample-report.id.md). Isinya memakai templat dengan hasil nyata kedua skenario di repo ini. Angka di sana berasal dari satu run; run baru akan menghasilkan angka sedikit berbeda, dan itu wajar di internet publik.
+Lihat [sample-report-id.md](sample-report-id.md). Isinya memakai templat dengan hasil nyata kedua skenario di repo ini. Angka di sana berasal dari satu run; run baru akan menghasilkan angka sedikit berbeda, dan itu wajar di internet publik.
 
 ## 6. Apa yang bisa dan tidak bisa dilaporkan repo ini
 
