@@ -6,9 +6,9 @@ Performance test portfolio for the public QuickPizza demo at `https://quickpizza
 
 This repository is one of my QA automation portfolio pieces: scenario design, negative cases, thresholds, and continuous integration.
 
-New to performance testing? Start with [docs/performance-testing-guide.md](docs/performance-testing-guide.md) (English) or [docs/performance-testing-guide.id.md](docs/performance-testing-guide.id.md) (Bahasa Indonesia): what performance testing is, the main test types, what k6 does, and common real-world cases.
+New to performance testing? Start with [docs/performance-testing-guide.md](docs/performance-testing-guide.md) (English) or [docs/performance-testing-guide-id.md](docs/performance-testing-guide-id.md) (Bahasa Indonesia): what performance testing is, the main test types, what k6 does, and common real-world cases.
 
-To read k6 results and write a report, use [docs/reporting-guide.md](docs/reporting-guide.md) or [docs/reporting-guide.id.md](docs/reporting-guide.id.md), with a blank template in [docs/report-template.md](docs/report-template.md) and a filled example in [docs/sample-report.md](docs/sample-report.md).
+To read k6 results and write a report, use [docs/reporting-guide.md](docs/reporting-guide.md) or [docs/reporting-guide-id.md](docs/reporting-guide-id.md), with a blank template in [docs/report-template.md](docs/report-template.md) and a filled example in [docs/sample-report.md](docs/sample-report.md).
 
 Repo overview, FAQ, and docs index: [docs/repo-card.md](docs/repo-card.md).
 
@@ -82,7 +82,7 @@ winget install k6 --source winget
 
 Other options: `dnf` for Fedora or CentOS, Chocolatey or the MSI installer on Windows, Docker image `grafana/k6`, and the standalone binary from GitHub Releases.
 
-Full steps for every platform, upgrade, and troubleshooting: [docs/install-k6.md](docs/install-k6.md) (English) or [docs/install-k6.id.md](docs/install-k6.id.md) (Bahasa Indonesia). After install, check with `k6 version`. The official page is https://grafana.com/docs/k6/latest/set-up/install-k6/.
+Full steps for every platform, upgrade, and troubleshooting: [docs/install-k6.md](docs/install-k6.md) (English) or [docs/install-k6-id.md](docs/install-k6-id.md) (Bahasa Indonesia). After install, check with `k6 version`. The official page is https://grafana.com/docs/k6/latest/set-up/install-k6/.
 
 ## Run locally
 

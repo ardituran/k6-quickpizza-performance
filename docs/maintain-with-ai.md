@@ -10,7 +10,7 @@ cd k6-quickpizza-performance
 k6 version
 ```
 
-If `k6 version` fails, install k6 first with [install-k6.md](install-k6.md) (English) or [install-k6.id.md](install-k6.id.md). Then run the cheapest check: `k6 run tests/smoke.js`.
+If `k6 version` fails, install k6 first with [install-k6.md](install-k6.md) (English) or [install-k6-id.md](install-k6-id.md). Then run the cheapest check: `k6 run tests/smoke.js`.
 
 ## 2. Ready-to-paste prompts
 

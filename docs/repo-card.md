@@ -20,9 +20,9 @@ Repo overview, FAQ, and docs index kept out of [README.md](../README.md).
 
 ## Docs
 
-- [performance-testing-guide.md](performance-testing-guide.md) and [performance-testing-guide.id.md](performance-testing-guide.id.md): what performance testing is, in English and Indonesian.
-- [install-k6.md](install-k6.md) and [install-k6.id.md](install-k6.id.md): install k6 on every platform.
-- [reporting-guide.md](reporting-guide.md) and [reporting-guide.id.md](reporting-guide.id.md): how to read k6 results and write a report.
-- [report-template.md](report-template.md) and [report-template.id.md](report-template.id.md): blank report templates.
-- [sample-report.md](sample-report.md) and [sample-report.id.md](sample-report.id.md): filled report examples.
+- [performance-testing-guide.md](performance-testing-guide.md) and [performance-testing-guide-id.md](performance-testing-guide-id.md): what performance testing is, in English and Indonesian.
+- [install-k6.md](install-k6.md) and [install-k6-id.md](install-k6-id.md): install k6 on every platform.
+- [reporting-guide.md](reporting-guide.md) and [reporting-guide-id.md](reporting-guide-id.md): how to read k6 results and write a report.
+- [report-template.md](report-template.md) and [report-template-id.md](report-template-id.md): blank report templates.
+- [sample-report.md](sample-report.md) and [sample-report-id.md](sample-report-id.md): filled report examples.
 - [maintain-with-ai.md](maintain-with-ai.md): how to change this repo with an AI assistant, with prompts and rules.

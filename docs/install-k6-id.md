@@ -118,4 +118,4 @@ Kalau masalahnya belum ada di daftar, buka issue di repo k6: https://github.com/
 - Jalankan tes di repo ini: lihat [README](../README.md).
 - Pelajari cara menulis dan menjalankan skrip k6: https://grafana.com/docs/k6/latest/get-started/running-k6/
 - Dukungan editor dan autocomplete (opsional): https://grafana.com/docs/k6/latest/set-up/configure-k6-intellisense/
-- Baru mengenal performance testing? Baca panduan: [Bahasa Indonesia](performance-testing-guide.id.md) atau [English](performance-testing-guide.md).
+- Baru mengenal performance testing? Baca panduan: [Bahasa Indonesia](performance-testing-guide-id.md) atau [English](performance-testing-guide.md).

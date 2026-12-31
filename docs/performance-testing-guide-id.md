@@ -195,7 +195,7 @@ Kalau respons lambat atau error merugikan waktu atau uang pengguna, minimal smok
 
 ## Langkah berikutnya
 
-Pasang k6 dulu kalau belum: [docs/install-k6.id.md](install-k6.id.md). Lalu baca berkas skenario di `tests/`, jalankan secara lokal seperti di [README](../README.md), dan ubah threshold-nya untuk melihat bagaimana aturan yang gagal terlihat.
+Pasang k6 dulu kalau belum: [docs/install-k6-id.md](install-k6-id.md). Lalu baca berkas skenario di `tests/`, jalankan secara lokal seperti di [README](../README.md), dan ubah threshold-nya untuk melihat bagaimana aturan yang gagal terlihat.
 
 ## Referensi
 
